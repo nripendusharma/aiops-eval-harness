@@ -1,0 +1,182 @@
+{
+  "n_total": 20,
+  "n_successful": 20,
+  "n_parse_errors": 0,
+  "gate_aware": false,
+  "escalate": {
+    "cm": {
+      "tp": 5,
+      "fp": 2,
+      "fn": 5,
+      "tn": 8
+    },
+    "metrics": {
+      "precision": 0.7142857142857143,
+      "recall": 0.5,
+      "f1": 0.588235294117647
+    },
+    "accuracy": 0.65,
+    "ci_accuracy": [
+      0.43285051021946463,
+      0.8188104521320554
+    ]
+  },
+  "severity": {
+    "cm": {
+      "0": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1
+      },
+      "1": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 2
+      },
+      "2": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 2
+      },
+      "3": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 2
+      }
+    },
+    "macro": {
+      "per_class": {
+        "0": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "1": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665
+        },
+        "2": {
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846153
+        },
+        "3": {
+          "precision": 0.7142857142857143,
+          "recall": 0.7142857142857143,
+          "f1": 0.7142857142857143
+        }
+      },
+      "macro_f1": 0.6240842490842491
+    },
+    "accuracy": 0.65,
+    "ci_accuracy": [
+      0.43285051021946463,
+      0.8188104521320554
+    ]
+  },
+  "root_cause": {
+    "cm": {
+      "capacity": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 0
+      },
+      "service_down": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1
+      },
+      "network": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0
+      },
+      "auth": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      "database": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2
+      },
+      "cascade": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "data_quality": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0
+      },
+      "unknown": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 1
+      }
+    },
+    "macro": {
+      "per_class": {
+        "capacity": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273
+        },
+        "service_down": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8
+        },
+        "network": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "auth": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "database": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "cascade": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "data_quality": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "unknown": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        }
+      },
+      "macro_f1": 0.6450757575757575
+    },
+    "accuracy": 0.7,
+    "ci_accuracy": [
+      0.4810232237710206,
+      0.854524726031006
+    ]
+  },
+  "overall": {
+    "correct_all_fields": 4,
+    "n_scored": 20,
+    "accuracy": 0.2,
+    "ci": [
+      0.0806563532712,
+      0.41602172202575993
+    ],
+    "scope": "all successful"
+  }
+}
