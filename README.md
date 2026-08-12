@@ -1,8 +1,27 @@
 # aiops-eval-harness
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![LLM: Claude Sonnet](https://img.shields.io/badge/LLM-Claude%20Sonnet-8A2BE2)](https://www.anthropic.com/)
+[![Methodology on Substack](https://img.shields.io/badge/Methodology-Substack-orange)](https://nripendusharma.substack.com)
+
 > Evals-first AIOps. What actually breaks when you point an LLM agent at IT alerts.
 
-**Status:** Work-in-progress. Actively shipping across two weekends in August 2026. Follow along on [Substack](https://nripendusharma.substack.com).
+## Headline results — v2 vs v1
+
+| Metric | v1 (single-prompt) | v2 (3-step + HITL gate) | Δ |
+|---|---|---|---|
+| Overall (3-field exact match) | 20.0% | **55.6%** (auto-only) | +35.6 pts |
+| Escalate F1 | 58.8% | **87.5%** (auto-only) | +28.7 pts |
+| Escalate precision (false-positive rate) | 71.4% | **100%** (zero FPs) | +28.6 pts |
+| Severity macro-F1 | 62.4% | **70.7%** | +8.3 pts |
+| Auth-class F1 | 0.0% | **100%** | +100 pts |
+| Root-cause macro-F1 | 64.5% | 64.4% | flat |
+| Gate rate (queued for human) | n/a | 10% (2/20) | — |
+
+v2 architecture: three-step **Extract → Classify (with confidence) → Deterministic Routing + HITL confidence gate**. The gate is the only architectural change; auth-class F1 moved 0 → 100% because the router surfaces low-confidence alerts to a human instead of guessing. Zero false positives on auto-decided alerts. Full scorecards in [`/scorecards`](./scorecards); methodology write-up on [Substack](https://nripendusharma.substack.com).
+
+**Status:** v0.2 shipped 2026-08-07. v0.3 in planning — expanding the golden dataset from 20 → 60 alerts and adding a formal failure-mode taxonomy.
 
 ## What is this
 
@@ -18,7 +37,7 @@ Most AI product claims fail the same way in production: teams demo happy-path pr
 
 | Path | What it is |
 |---|---|
-| `data/golden.jsonl` | 100 hand-labeled synthetic IT alerts (severity, root cause, escalate y/n) |
+| `data/golden.jsonl` | 20 hand-labeled synthetic IT alerts (severity 0-3, 8 root-cause buckets, escalate y/n) |
 | `agents/baseline_v1.py` | Single-prompt classifier (Claude Sonnet) |
 | `agents/baseline_v2.py` | Multi-step agent with a human-in-the-loop gate |
 | `evals/` | Scoring loop, precision/recall/F1 math, failure-mode taxonomy |
@@ -46,8 +65,8 @@ Cost per full run: under $0.50 in Anthropic API charges at current Sonnet pricin
 
 ## Companion writeups
 
-- Substack post 1: *"I pointed an LLM agent at 100 IT alerts and built the scorecard. Here's what actually breaks."* — link coming after v1 lands
-- Substack post 2: *"v2 vs v1: what a multi-step agent + HITL gate actually changes."* — link coming after v2 lands
+- Substack post 1: *"I pointed an LLM agent at 20 IT alerts and built the scorecard. Here's what actually breaks."* — publishing shortly on [Substack](https://nripendusharma.substack.com)
+- Substack post 2: *"v2 vs v1: what a three-step agent + HITL confidence gate actually changes."* — draft in progress
 
 ## License
 
