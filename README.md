@@ -75,5 +75,3 @@ MIT — see [`LICENSE`](./LICENSE).
 ## Author
 
 **Nripendu Sharma** — Product Manager (AI Platform, Agentic AI, Responsible AI). [LinkedIn](https://linkedin.com/in/nripendusharma) · [Portfolio](https://nripendusharma.github.io/Nripendu-portfolio/) · [Substack](https://nripendusharma.substack.com)
-
-Built while interviewing for AI PM roles at LogicMonitor, Datadog, PagerDuty, and other AIOps vendors. If you're a hiring manager at one of those and want to compare notes on evals, please reach out.
