@@ -19,7 +19,7 @@
 | Root-cause macro-F1 | 64.5% | 64.4% | flat |
 | Gate rate (queued for human) | n/a | 10% (2/20) | — |
 
-v2 architecture: three-step **Extract → Classify (with confidence) → Deterministic Routing + HITL confidence gate**. The gate is the only architectural change; auth-class F1 moved 0 → 100% because the router surfaces low-confidence alerts to a human instead of guessing. Zero false positives on auto-decided alerts. Full scorecards in [`/scorecards`](./scorecards); methodology write-up on [Substack](https://nripendusharma.substack.com).
+v2 architecture: three steps, **Extract, Classify (with confidence), then Route by seven ordered escalation policies**, plus a confidence gate that sends unsure alerts to a person. Checked alert by alert, the steps and the policies did the work: v2 fixed 6 of v1's 7 wrong escalation decisions on its own, and the two alerts it sent to a person were ones v1 already had right. It also introduced the worst miss: a checkout outage (`alert-0004`) that v1 had caught was suppressed by the same cascade policy that removed both false alarms. Full scorecards in [`/scorecards`](./scorecards); methodology write-up on [Substack](https://nripendusharma.substack.com).
 
 **Status:** v0.2 shipped 2026-08-07. v0.3 in planning — expanding the golden dataset from 20 → 60 alerts and adding a formal failure-mode taxonomy.
 
